@@ -24,8 +24,8 @@
           <p class="tree-hint">Toca cada bolita del árbol ✨</p>
 
           <div class="tree-wrapper">
-            <!-- Estrella superior -->
-            <div class="tree-star" aria-hidden="true">★</div>
+            <!-- Estrella superior interactiva -->
+            <button class="tree-star" id="tree-star" type="button" aria-label="Estrella de Navidad">★</button>
 
             <!-- Árbol de Navidad en SVG -->
             <svg class="christmas-tree" viewBox="0 0 260 320" aria-hidden="true">
@@ -168,21 +168,11 @@
     </div>
   </div>
 
-  <!-- Reproductor de música (Spotify) -->
-  <div class="music-player" aria-label="Música de fondo">
-    <iframe
-      id="spotify-player"
-      style="border-radius: 12px"
-      src="https://open.spotify.com/embed/track/51LZ2XHdETvNLQ6SKqTjWF?utm_source=generator&theme=0"
-      width="300"
-      height="80"
-      frameborder="0"
-      allowfullscreen=""
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-      loading="lazy"
-      title="Música para ti"
-    ></iframe>
-  </div>
+  <!-- Reproductor de música local -->
+  <audio id="bg-music" src="Gondwana - Antonia (Video Oficial) - Gondwana.mp3" autoplay loop preload="auto"></audio>
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Pausar o reproducir música">
+    🎵
+  </button>
 
   <script src="script.js"></script>
 </body>
