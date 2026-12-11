@@ -5,6 +5,7 @@ const closeBtn = document.getElementById("close-btn");
 
 const ornaments = document.querySelectorAll(".ornament");
 const openedCountEl = document.getElementById("opened-count");
+const treeStar = document.getElementById("tree-star");
 
 const modalBackdrop = document.getElementById("modal-backdrop");
 const modalClose = document.getElementById("modal-close");
@@ -16,9 +17,9 @@ const translateBtn = document.getElementById("translate-btn");
 const celebrationOverlay = document.getElementById("celebration-overlay");
 const celebrationClose = document.getElementById("celebration-close");
 const heartsRain = document.getElementById("hearts-rain");
-const spotifyPlayer = document.getElementById("spotify-player");
+const bgMusic = document.getElementById("bg-music");
+const musicToggle = document.getElementById("music-toggle");
 let celebrationShown = false;
-let musicStarted = false;
 let heartsInterval = null;
 
 // Mensajes personalizados para cada bolita del árbol
@@ -60,15 +61,38 @@ const ornamentMessages = [
 
 const openedSet = new Set();
 
+function tryPlayMusic() {
+  if (!bgMusic || !bgMusic.paused) return;
+  bgMusic.play().then(() => {
+    if (musicToggle) musicToggle.classList.remove("is-muted");
+  }).catch(() => {
+    // El navegador bloqueó el autoplay inicial; se reproducirá al primer clic
+  });
+}
+
+// Intentar reproducir apenas cargue la página y en el primer toque
+tryPlayMusic();
+document.addEventListener("click", tryPlayMusic, { once: true });
+
+if (musicToggle && bgMusic) {
+  musicToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (bgMusic.paused) {
+      bgMusic.play();
+      musicToggle.textContent = "🎵";
+      musicToggle.classList.remove("is-muted");
+    } else {
+      bgMusic.pause();
+      musicToggle.textContent = "🔇";
+      musicToggle.classList.add("is-muted");
+    }
+  });
+}
+
 function openBook() {
   book.classList.add("is-open");
   scene.classList.add("is-open");
-
-  if (!musicStarted && spotifyPlayer) {
-    musicStarted = true;
-    spotifyPlayer.src =
-      "https://open.spotify.com/embed/track/51LZ2XHdETvNLQ6SKqTjWF?utm_source=generator&theme=0&autoplay=1";
-  }
+  tryPlayMusic();
 }
 
 function closeBook() {
@@ -164,6 +188,19 @@ ornaments.forEach((ornament) => {
     showOrnamentMessage(id, ornament);
   });
 });
+
+if (treeStar) {
+  treeStar.addEventListener("click", () => {
+    modalBadge.textContent = "🌟";
+    modalTitle.textContent = "";
+    modalTitle.style.display = "none";
+    modalText.textContent = "Por siempre y para siempre, contigo, toda mi vida.";
+    translateBtn.hidden = true;
+    translateBtn.onclick = null;
+    modalBackdrop.classList.add("is-visible");
+    modalBackdrop.setAttribute("aria-hidden", "false");
+  });
+}
 
 modalClose.addEventListener("click", hideModal);
 modalBackdrop.addEventListener("click", (e) => {
