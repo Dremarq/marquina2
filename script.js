@@ -15,9 +15,11 @@ const translateBtn = document.getElementById("translate-btn");
 
 const celebrationOverlay = document.getElementById("celebration-overlay");
 const celebrationClose = document.getElementById("celebration-close");
+const heartsRain = document.getElementById("hearts-rain");
 const spotifyPlayer = document.getElementById("spotify-player");
 let celebrationShown = false;
 let musicStarted = false;
+let heartsInterval = null;
 
 // Mensajes personalizados para cada bolita del árbol
 const ornamentMessages = [
@@ -114,6 +116,28 @@ function showOrnamentMessage(index, buttonEl) {
   }
 }
 
+function startHeartsRain() {
+  if (!heartsRain || heartsInterval) return;
+  const symbols = ["❤️", "💖", "✨", "💛"];
+  heartsInterval = setInterval(() => {
+    const el = document.createElement("span");
+    el.className = "falling-heart";
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.left = `${Math.random() * 100}%`;
+    el.style.fontSize = `${Math.random() * 14 + 14}px`;
+    el.style.animationDuration = `${Math.random() * 2.5 + 3}s`;
+    heartsRain.appendChild(el);
+    setTimeout(() => el.remove(), 5500);
+  }, 220);
+}
+
+function stopHeartsRain() {
+  if (heartsInterval) {
+    clearInterval(heartsInterval);
+    heartsInterval = null;
+  }
+}
+
 function hideModal() {
   modalBackdrop.classList.remove("is-visible");
   modalBackdrop.setAttribute("aria-hidden", "true");
@@ -123,6 +147,7 @@ function hideModal() {
     setTimeout(() => {
       celebrationOverlay.classList.add("is-visible");
       celebrationOverlay.setAttribute("aria-hidden", "false");
+      startHeartsRain();
     }, 250);
   }
 }
@@ -130,6 +155,7 @@ function hideModal() {
 celebrationClose.addEventListener("click", () => {
   celebrationOverlay.classList.remove("is-visible");
   celebrationOverlay.setAttribute("aria-hidden", "true");
+  stopHeartsRain();
 });
 
 ornaments.forEach((ornament) => {
